@@ -5,7 +5,7 @@ Checked 2026-11-28. Prefer fixed revisions for experiments and record the review
 | Source | Research relevance |
 | --- | --- |
 | [Embedded AI Harness v1.0.1](https://github.com/SensorsIot/Embedded-AI-Harness/releases/tag/v1.0.1) | Physical bench, automation and recovery baseline. |
-| [Raspberry Pi Zero documentation](https://www.raspberrypi.com/documentation/computers/zero.html) · [ESP32-P4 datasheet](https://documentation.espressif.com/esp32-p4_datasheet_en.html) · [Heltec documentation](https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v4/) | Board constraints and assumptions to qualify. |
+| [Raspberry Pi Zero documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/zero/zero-models.adoc) · [ESP32-P4 datasheet](https://documentation.espressif.com/esp32-p4_datasheet_en.html) · [Heltec documentation](https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v4/) | Board constraints and assumptions to qualify. |
 | [PlatformIO Remote](https://docs.platformio.org/en/latest/plus/pio-remote.html) | Existing collaboration, remote flashing, monitoring and test workflows. Compare account and execution models. |
 | [LAVA](https://docs.lavasoftware.org/lava/) | Job definitions, dispatcher-based boot/testing, deployments and health checks for physical devices. Compare fixture and failure handling. |
 | [Zephyr Twister documentation](https://docs.zephyrproject.org/latest/develop/twister/index.html) | Embedded test matrix and hardware mapping. Evaluate reuse for future standardized test recipes. |
