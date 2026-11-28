@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "0.1.0",
+  "synthetic": true,
+  "name": "Synthetic deAI lab profile",
+  "description": "Internal draft example for discovery research. No onchain registration.",
+  "profileUrl": "https://lab.example.invalid/profile",
+  "mcpUrl": "https://lab.example.invalid/mcp",
+  "networkCandidate": "eip155:84532",
+  "status": "research-draft"
+}

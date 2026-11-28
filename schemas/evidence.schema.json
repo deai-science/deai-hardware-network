@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deai.science/schemas/hardware-network/0.1.0/evidence.schema.json",
+  "title": "deAI Hardware Network evidence draft",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "receiptId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "jobId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "nodeId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "operatorId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "deviceAlias": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "firmwareSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "recipeSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "challenge": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "observedFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observedUntil": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidenceLevel": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "passed",
+        "test-failed",
+        "bench-failed",
+        "cancelled"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "serial",
+              "measurement",
+              "build-record",
+              "observation"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "kind",
+          "sha256"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "instrumentId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+          },
+          "calibrationId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+          },
+          "property": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "value": {
+            "type": "number"
+          },
+          "uncertainty": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sampleCount": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "instrumentId",
+          "calibrationId",
+          "property",
+          "unit",
+          "value",
+          "uncertainty",
+          "sampleCount"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "independentReceiptIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "attestationProfile": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "synthetic",
+    "receiptId",
+    "jobId",
+    "attempt",
+    "nodeId",
+    "operatorId",
+    "deviceAlias",
+    "capability",
+    "recipe",
+    "firmwareSha256",
+    "recipeSha256",
+    "challenge",
+    "observedFrom",
+    "observedUntil",
+    "evidenceLevel",
+    "outcome",
+    "artifacts",
+    "measurements"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidenceLevel": {
+            "enum": [
+              "L2",
+              "L3",
+              "L4"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "measurements": {
+            "minItems": 1
+          },
+          "artifacts": {
+            "contains": {
+              "properties": {
+                "kind": {
+                  "const": "measurement"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidenceLevel": {
+            "enum": [
+              "L3",
+              "L4"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "independentReceiptIds"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidenceLevel": {
+            "const": "L4"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "attestationProfile"
+        ]
+      }
+    }
+  ]
+}

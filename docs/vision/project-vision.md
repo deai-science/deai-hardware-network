@@ -1,0 +1,7 @@
+# Project vision and litepaper
+
+Bench ownership is expensive and tests that depend on real peripherals resist cloud-only CI. A firmware team should be able to request a versioned experiment, reserve a compatible physical slot, observe the result and decide whether to reproduce it. An operator should be able to describe a tested capability, bound its risks and document its effective cost. The Genesis lab is the first experiment in whether those responsibilities can meet in a reliable interface.
+
+The working unit is a fixed-capability job with a lease, constrained inputs and a revisioned evidence contract. Reference use cases are regression checks for firmware changes, small-model comparisons under fixed MCU and clock settings, and radio or positioning measurements with documented fixtures. Success is a recovered and repeatable test with useful evidence, including when the firmware fails. Time saved, repeatability, power cost and failed-run rates will be measured only after baseline commissioning.
+
+The later marketplace hypothesis is that buyers will pay for reproducibility and access to specialized hardware while independent operators can earn sustainable revenue at measured utilization. First test the workflow with one lab and invited engineering teams. Compare willingness to pay with costs for bench time, handoff, maintenance, instrument calibration, failure recovery and support. Remote access, independently operated infrastructure and payments have separate readiness gates. No token, independent chain, or early DAO is planned.

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deai.science/schemas/hardware-network/0.1.0/capability.schema.json",
+  "title": "deAI Hardware Network capability draft",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "capabilityId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "under-development",
+        "experimental",
+        "validated",
+        "production-ready"
+      ]
+    },
+    "hardware": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "targetEvidence": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maximumRuntimeSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7200
+        },
+        "maximumArtifactBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 268435456
+        }
+      },
+      "required": [
+        "maximumRuntimeSeconds",
+        "maximumArtifactBytes"
+      ]
+    },
+    "validationRecordId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "synthetic",
+    "capabilityId",
+    "version",
+    "status",
+    "hardware",
+    "recipe",
+    "targetEvidence",
+    "dependencies",
+    "limits"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "validated",
+              "production-ready"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "validationRecordId"
+        ]
+      }
+    }
+  ]
+}

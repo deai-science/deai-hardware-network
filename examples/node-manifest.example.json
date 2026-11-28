@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.1.0",
+  "synthetic": true,
+  "nodeId": "synthetic-node-01",
+  "displayName": "Synthetic bench node",
+  "status": "commissioning-pending",
+  "hardware": [
+    {
+      "model": "Raspberry Pi Zero 2 W",
+      "role": "host",
+      "status": "available"
+    },
+    {
+      "model": "Conventional ESP32",
+      "role": "dut",
+      "status": "available"
+    }
+  ],
+  "capabilities": [
+    {
+      "schemaVersion": "0.1.0",
+      "synthetic": true,
+      "capabilityId": "fixture.esp32.boot",
+      "version": "0.1.0",
+      "status": "planned",
+      "hardware": "Conventional ESP32 reference board",
+      "recipe": {
+        "id": "recipe.serial-marker",
+        "version": "0.1.0"
+      },
+      "targetEvidence": "L1",
+      "dependencies": [
+        "Pinned toolchain",
+        "Approved reference firmware",
+        "Commissioned isolated slot"
+      ],
+      "limits": {
+        "maximumRuntimeSeconds": 120,
+        "maximumArtifactBytes": 1048576
+      }
+    }
+  ]
+}

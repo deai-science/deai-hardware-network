@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0.1.0",
+  "synthetic": true,
+  "receiptId": "synthetic-receipt-01",
+  "jobId": "synthetic-job-01",
+  "attempt": 1,
+  "nodeId": "synthetic-node-01",
+  "operatorId": "synthetic-operator-01",
+  "deviceAlias": "synthetic-slot-01",
+  "capability": {
+    "id": "fixture.esp32.boot",
+    "version": "0.1.0"
+  },
+  "recipe": {
+    "id": "recipe.serial-marker",
+    "version": "0.1.0"
+  },
+  "firmwareSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "recipeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "challenge": "synthetic-challenge-01",
+  "observedFrom": "2000-01-01T00:00:00Z",
+  "observedUntil": "2000-01-01T00:00:03Z",
+  "evidenceLevel": "L1",
+  "outcome": "passed",
+  "artifacts": [
+    {
+      "kind": "serial",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "measurements": []
+}

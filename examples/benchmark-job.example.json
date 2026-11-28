@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.1.0",
+  "synthetic": true,
+  "jobId": "synthetic-job-01",
+  "capability": {
+    "id": "fixture.esp32.boot",
+    "version": "0.1.0"
+  },
+  "recipe": {
+    "id": "recipe.serial-marker",
+    "version": "0.1.0"
+  },
+  "requestedEvidence": "L1",
+  "artifact": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "bytes": 1024
+  },
+  "idempotencyKey": "synthetic-request-01",
+  "requestedRuntimeSeconds": 60
+}

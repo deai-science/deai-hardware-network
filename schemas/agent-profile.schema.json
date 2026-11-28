@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deai.science/schemas/hardware-network/0.1.0/agent-profile.schema.json",
+  "title": "deAI Hardware Network agent-profile draft",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250
+    },
+    "profileUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "mcpUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "networkCandidate": {
+      "const": "eip155:84532"
+    },
+    "status": {
+      "const": "research-draft"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "synthetic",
+    "name",
+    "description",
+    "profileUrl",
+    "mcpUrl",
+    "networkCandidate",
+    "status"
+  ]
+}

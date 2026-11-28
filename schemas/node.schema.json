@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deai.science/schemas/hardware-network/0.1.0/node.schema.json",
+  "title": "deAI Hardware Network node draft",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "nodeId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "status": {
+      "enum": [
+        "commissioning-pending",
+        "experimental",
+        "validated",
+        "production-ready"
+      ]
+    },
+    "hardware": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "role": {
+            "enum": [
+              "host",
+              "network",
+              "dut",
+              "instrument",
+              "fixture"
+            ]
+          },
+          "status": {
+            "enum": [
+              "available",
+              "planned",
+              "installed",
+              "commissioned"
+            ]
+          }
+        },
+        "required": [
+          "model",
+          "role",
+          "status"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "capability.schema.json"
+      },
+      "minItems": 0,
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "synthetic",
+    "nodeId",
+    "displayName",
+    "status",
+    "hardware",
+    "capabilities"
+  ]
+}

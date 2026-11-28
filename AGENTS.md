@@ -1,0 +1,11 @@
+# Working on deAI Hardware Network
+
+Start with [README](README.md), [ROADMAP](ROADMAP.md), [architecture](docs/architecture/system.md) and [threat model](docs/security/threat-model.md). The repository is in Phase 0. One bench is awaiting commissioning and all fixture records are synthetic. Keep available hardware, planned work, development, experiments, validated capabilities and production readiness distinct.
+
+Follow **Define → Design → Implement → Test → Verify → Document → Review → Commit**. Define a measurable acceptance condition and evidence source for each task. Record consequential decisions in `docs/decisions/`. Keep public claims traceable and identify mock results as synthetic in data and narrative.
+
+Use the smallest bounded change. Favor explicit typed interfaces, narrow adapter operations, immutable artifact digests and ordinary dependencies with licenses and release provenance. Python is preferred for the bench and TypeScript for a future client when appropriate. Pin reviewed dependencies, keep lockfiles, and review upstream updates against the adapter contract. Use Semantic Versioning after the first public contract release. Version schemas and hardware recipes independently. Write concise, scoped commits and keep disruptive changes behind a reviewed PR.
+
+Run the [local validation](CONTRIBUTING.md#local-validation) and `git diff --check` for Phase 0 changes. For schema changes add a valid fixture and a negative case for the invariant. Later add isolated contract, failure-injection and replay tests and document the environment in test reports. Never convert a simulated run into a physical result.
+
+Work with physical devices only after an operator has approved the board, bounded test plan and environment, matched fixture limits, reserved the slot, verified isolation, and rehearsed a restore. Stop on unexpected identity, power, RF, unavailable instrumentation or failed recovery. Keep arbitrary shell, network relays, eFuse writes, OTP provisioning, unrestricted debug, public exposure and real-funds operations outside Phase 0. Customers must never receive unrestricted Harness tools. Do not add accounts, endpoints, operator locations, board serials, credentials, wallet secrets or customer artifacts to public history. Keep results private by default and use the [incident process](SECURITY.md) for disclosures.
