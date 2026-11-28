@@ -35,6 +35,6 @@ The proposed service profiles are **Edge AI** (ESP32-P4 compute, memory and infe
 
 ### Collaborate
 
-Start with [Contributing](CONTRIBUTING.md) and the [issue tracker](https://github.com/deai-science/deai-hardware-network/issues). The project welcomes embedded, TinyML, Ethereum, DePIN and open-hardware contributors. Use the `examples/` fixtures and [local validation](CONTRIBUTING.md#local-validation) without a device. See the [project page](https://deai.science/projects/hardware-network/) for the public overview.
+Start with [Contributing](CONTRIBUTING.md) and the [issue tracker](https://github.com/deai-science/deai-hardware-network/issues). The project welcomes embedded, TinyML, Ethereum, DePIN and open-hardware contributors. Use the `examples/` fixtures and [local validation](CONTRIBUTING.md#local-validation) without a device. The planned project page is `https://deai.science/projects/hardware-network/`. The [deAI Labs home](https://deai.science/) is live.
 
 Original project material is released under the [MIT License](LICENSE). See [NOTICE](NOTICE) for upstream attribution.
